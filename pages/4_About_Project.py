@@ -8,7 +8,7 @@ import streamlit as st
 
 
 # ==========================================
-# 1. PAGE CONFIGURATION
+# PAGE CONFIGURATION
 # ==========================================
 
 st.set_page_config(
@@ -18,16 +18,14 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parents[1]
-
 MODEL_INFO_PATH = BASE_DIR / "model" / "model_info.json"
 DATA_PATH = BASE_DIR / "data" / "student-mat.csv"
 
 
 # ==========================================
-# 2. LOAD PROJECT INFORMATION
+# LOAD PROJECT INFORMATION
 # ==========================================
 
-@st.cache_data
 def load_model_info():
     if not MODEL_INFO_PATH.exists():
         return None
@@ -54,20 +52,20 @@ dataset_info = load_dataset_summary()
 
 
 # ==========================================
-# 3. INTRODUCTION
+# INTRODUCTION
 # ==========================================
 
 st.title("📘 About the Project")
 
 st.write(
     """
-    **Student Success Predictor & Study Planner** is an
-    educational machine learning application designed to
-    help explore student academic performance and improve
-    study organisation.
+    **Student Success Predictor & Study Planner** is a machine
+    learning application designed to explore factors associated
+    with student academic performance.
 
-    The application combines academic performance prediction,
-    a personalised study planner, and interactive data analytics.
+    The application combines a performance prediction tool,
+    a personalised study planner, and an interactive analytics
+    dashboard.
     """
 )
 
@@ -75,99 +73,82 @@ st.divider()
 
 
 # ==========================================
-# 4. PROJECT OBJECTIVES
+# PROJECT OBJECTIVES
 # ==========================================
 
 st.header("Project Objectives")
 
 st.markdown(
     """
-    - Estimate student academic performance using machine learning.
-    - Identify patterns associated with academic achievement.
-    - Help students organise their weekly study schedules.
-    - Provide interactive visualisations of student performance.
-    - Demonstrate the practical application of machine learning
-      in education.
+    - Predict student performance using selected student information.
+    - Help students organise their study schedules.
+    - Explore academic patterns through data visualisations.
+    - Demonstrate the application of machine learning in education.
     """
 )
 
 
 # ==========================================
-# 5. APPLICATION FEATURES
+# APPLICATION FEATURES
 # ==========================================
 
 st.divider()
-
-st.header("Application Features")
+st.header("How the Application Works")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
     st.subheader("📊 Performance Predictor")
     st.write(
-        "Enter student details, study habits, educational "
-        "support information, and previous examination grades "
-        "to estimate a performance category."
+        "Enter student information and previous academic "
+        "grades to estimate a performance category."
     )
 
 with col2:
     st.subheader("📅 Study Planner")
     st.write(
-        "Organise weekly study sessions, manage subjects, "
-        "and create a structured study routine."
+        "Create a weekly timetable and organise study sessions."
     )
 
 with col3:
     st.subheader("📈 Performance Analytics")
     st.write(
-        "Explore student academic patterns, grade distributions, "
-        "and relationships between different student factors."
+        "Explore student data through interactive charts."
     )
 
 
 # ==========================================
-# 6. DATASET INFORMATION
+# DATASET INFORMATION
 # ==========================================
 
 st.divider()
-
 st.header("Dataset Information")
 
 st.write(
     """
-    This application uses the UCI Student Performance dataset,
+    This project uses the UCI Student Performance dataset,
     specifically the Mathematics dataset (student-mat.csv).
 
-    The dataset contains information about student demographics,
-    family circumstances, educational support, study habits,
-    attendance, and academic grades.
+    It contains student demographic information, family
+    circumstances, educational support, study habits,
+    and academic grades.
     """
 )
 
 if dataset_info:
-
     col1, col2 = st.columns(2)
 
-    col1.metric(
-        "Total Student Records",
-        dataset_info["records"]
-    )
-
-    col2.metric(
-        "Original Dataset Features",
-        dataset_info["features"]
-    )
-
+    col1.metric("Student Records", dataset_info["records"])
+    col2.metric("Original Dataset Features", dataset_info["features"])
 else:
     st.warning("Dataset file could not be found.")
 
 
 # ==========================================
-# 7. PERFORMANCE CATEGORIES
+# PERFORMANCE CATEGORIES
 # ==========================================
 
 st.divider()
-
 st.header("Performance Categories")
 
 categories = pd.DataFrame({
@@ -177,7 +158,7 @@ categories = pd.DataFrame({
         "Excellent"
     ],
     "Final Grade Range": [
-        "0 to below 10",
+        "Below 10",
         "10 to below 15",
         "15 to 20"
     ]
@@ -191,61 +172,71 @@ st.dataframe(
 
 
 # ==========================================
-# 8. FEATURES USED BY THE MODEL
+# MODEL FEATURES
 # ==========================================
 
 st.divider()
-
 st.header("Features Used for Prediction")
 
 st.write(
     """
-    The prediction model uses 11 selected features,
-    including previous examination grades G1 and G2.
-
-    These features help the model identify patterns
-    associated with students' final academic performance.
+    The prediction model uses 11 selected features, including
+    student characteristics, study habits, educational support,
+    and previous examination grades.
+    
+    G1 represents the first-period grade, while G2 represents
+    the second-period grade. Both are used to estimate the
+    student's final performance category.
     """
 )
 
-features = {
-    "Age": "Student age in years.",
-    "Study Time": "Weekly study-time category.",
-    "Previous Failures": "Number of previous class failures.",
-    "School Support": "Additional educational support from school.",
-    "Family Support": "Educational support provided by family.",
-    "Activities": "Participation in extracurricular activities.",
-    "Absences": "Number of school absences.",
-    "Health": "Self-reported health rating from 1 to 5.",
-    "Internet": "Internet access at home.",
-    "G1": "First-period academic grade.",
-    "G2": "Second-period academic grade."
+feature_descriptions = {
+    "age": "Student age in years.",
+    "studytime": "Weekly study-time category.",
+    "failures": "Recorded previous class failures.",
+    "schoolsup": "Additional educational support from school.",
+    "famsup": "Educational support from family.",
+    "activities": "Participation in extracurricular activities.",
+    "absences": "Number of school absences.",
+    "health": "Self-reported health rating from 1 to 5.",
+    "internet": "Internet access at home.",
+    "G1": "First-period academic grade (0–20).",
+    "G2": "Second-period academic grade (0–20)."
 }
+
+if model_info:
+    selected_features = model_info.get(
+        "features",
+        list(feature_descriptions.keys())
+    )
+else:
+    selected_features = list(feature_descriptions.keys())
 
 columns = st.columns(3)
 
-for index, (name, description) in enumerate(features.items()):
-
+for index, name in enumerate(selected_features):
     with columns[index % 3]:
-
         with st.container(border=True):
-
-            st.markdown(f"**{name}**")
-            st.caption(description)
+            st.markdown(f"**{name.upper()}**")
+            st.caption(
+                feature_descriptions.get(
+                    name,
+                    "Student information used by the model."
+                )
+            )
 
 
 # ==========================================
-# 9. MACHINE LEARNING METHODOLOGY
+# MACHINE LEARNING METHODOLOGY
 # ==========================================
 
 st.divider()
-
 st.header("Machine Learning Methodology")
 
 st.write(
     """
-    Seven classification algorithms were compared to identify
-    the most suitable model for predicting student performance.
+    Seven classification algorithms were compared using
+    stratified cross-validation.
     """
 )
 
@@ -264,34 +255,36 @@ st.markdown(
 st.write(
     """
     The dataset was divided into training and testing sets.
-    Stratified cross-validation was used to compare the models.
+    Cross-validation was performed on the training data.
 
-    Macro F1 was used as the model selection metric.
-    The selected model was subsequently evaluated using
-    a separate test dataset.
+    Macro F1 was used to select the best-performing algorithm.
+    The selected model was then evaluated using a separate
+    test set.
     """
 )
 
 
 # ==========================================
-# 10. MODEL RESULTS
+# MODEL RESULTS
 # ==========================================
 
 st.divider()
-
 st.header("Model Training and Evaluation")
 
 if model_info:
 
-    st.subheader("Selected Machine Learning Model")
+    st.subheader("Selected Model")
 
     st.success(
         f"Selected Algorithm: {model_info.get('best_model', 'N/A')}"
     )
 
-    st.caption(
-        "Prediction experiment: Including Previous Grades (G1 and G2)"
+    experiment = model_info.get(
+        "best_experiment",
+        "With Previous Grades"
     )
+
+    st.caption(f"Prediction experiment: {experiment}")
 
     metrics = model_info.get("test_metrics", {})
 
@@ -321,9 +314,7 @@ if model_info:
             f"{metrics.get('f1_macro', 0) * 100:.2f}%"
         )
 
-    # Cross-validation comparison
-
-    st.subheader("Cross-Validation Model Comparison")
+    st.subheader("Cross-Validation Comparison")
 
     cv_results = model_info.get(
         "cross_validation_comparison", []
@@ -339,48 +330,43 @@ if model_info:
             hide_index=True
         )
 
-        fig = px.bar(
-            cv_df.sort_values("Mean CV Macro F1"),
-            x="Mean CV Macro F1",
-            y="Model",
-            orientation="h",
-            text="Mean CV Macro F1",
-            title="Comparison of Machine Learning Algorithms",
-            labels={
-                "Mean CV Macro F1": "Mean Cross-Validation Macro F1",
-                "Model": "Algorithm"
-            }
-        )
+        if "Mean CV Macro F1" in cv_df.columns:
 
-        fig.update_traces(
-            texttemplate="%{text:.3f}",
-            textposition="outside",
-            cliponaxis=False
-        )
+            fig = px.bar(
+                cv_df.sort_values("Mean CV Macro F1"),
+                x="Mean CV Macro F1",
+                y="Model",
+                orientation="h",
+                text="Mean CV Macro F1",
+                title="Comparison of Machine Learning Algorithms",
+                labels={
+                    "Mean CV Macro F1": "Mean Cross-Validation Macro F1",
+                    "Model": "Algorithm"
+                }
+            )
 
-        fig.update_layout(
-            xaxis_range=[
-                0,
-                min(1.15, max(1.0, cv_df["Mean CV Macro F1"].max() + 0.1))
-            ],
-            height=450,
-            margin=dict(l=20, r=60, t=50, b=30)
-        )
+            fig.update_traces(
+                texttemplate="%{text:.3f}",
+                textposition="outside",
+                cliponaxis=False
+            )
 
-        st.plotly_chart(
-            fig,
-            use_container_width=True,
-            config={"scrollZoom": False, "displayModeBar": True}
-        )
+            fig.update_layout(
+                xaxis_range=[0, 1],
+                height=450
+            )
 
-    # Classification report
+            st.plotly_chart(
+                fig,
+                use_container_width=True,
+                config={"scrollZoom": False}
+            )
 
     st.subheader("Classification Report")
 
     report = model_info.get("classification_report", {})
 
     if report:
-
         report_df = pd.DataFrame(report).transpose()
 
         st.dataframe(
@@ -388,14 +374,11 @@ if model_info:
             use_container_width=True
         )
 
-    # Confusion matrix
-
     st.subheader("Confusion Matrix")
 
     matrix = model_info.get("confusion_matrix")
 
     if matrix:
-
         matrix_df = pd.DataFrame(
             matrix,
             index=model_info.get("class_labels", []),
@@ -406,23 +389,19 @@ if model_info:
             matrix_df,
             text_auto=True,
             color_continuous_scale="Blues",
-            aspect="auto",
             title="Actual vs Predicted Performance"
         )
 
         fig.update_layout(
             xaxis_title="Predicted Category",
-            yaxis_title="Actual Category",
-            height=450
+            yaxis_title="Actual Category"
         )
 
         st.plotly_chart(
             fig,
             use_container_width=True,
-            config={"scrollZoom": False, "displayModeBar": True}
+            config={"scrollZoom": False}
         )
-
-    # Training details
 
     st.subheader("Training and Testing Details")
 
@@ -447,74 +426,67 @@ if model_info:
         """
         **Model Limitations**
 
-        The model uses historical student data and previous
-        examination grades. Its predictions are estimates,
-        not guarantees of future academic performance.
+        The model is trained using historical student records.
+        Its predictions are estimates and are not guarantees
+        of future academic outcomes.
 
-        The dataset is relatively small and represents a
-        particular educational context. Results may differ
-        for students in other schools or educational systems.
+        Previous examination grades contribute to prediction
+        performance. Students with similar previous grades
+        may still achieve different final results.
         """
     )
 
 else:
-
     st.warning(
-        "Model information is unavailable. "
-        "Run model/train_model.py first."
+        "Model information is unavailable. Run model/train_model.py."
     )
 
 
 # ==========================================
-# 11. TECHNOLOGIES USED
+# TECHNOLOGIES
 # ==========================================
 
 st.divider()
-
 st.header("Technologies Used")
 
 technologies = {
     "Python": "Main programming language",
-    "Pandas": "Data manipulation and analysis",
+    "Pandas": "Data manipulation",
     "NumPy": "Numerical operations",
-    "Scikit-learn": "Machine learning and model evaluation",
+    "Scikit-learn": "Machine learning",
     "Joblib": "Model saving and loading",
-    "Plotly": "Interactive data visualisations",
-    "Streamlit": "Web application development"
+    "Plotly": "Interactive visualisations",
+    "Streamlit": "Web application interface"
 }
 
 for technology, purpose in technologies.items():
-
-    st.markdown(
-        f"- **{technology}:** {purpose}"
-    )
+    st.markdown(f"- **{technology}:** {purpose}")
 
 
 # ==========================================
-# 12. PROJECT LIMITATIONS
+# PROJECT LIMITATIONS
 # ==========================================
 
 st.divider()
-
 st.header("Project Limitations")
 
 st.markdown(
     """
     - The dataset contains a relatively small number of student records.
-    - Model predictions depend on the quality of the input information.
-    - Previous examination grades strongly contribute to predictions.
-    - Student achievement depends on many factors not included
+    - The model uses previous examination grades G1 and G2.
+    - Student performance depends on many factors not included
       in the dataset.
-    - The dataset represents a specific educational environment.
-    - Results should not automatically be generalised to all students.
-    - Relationships between student characteristics and grades
-      do not necessarily establish causation.
+    - The dataset represents a specific educational context.
+    - Results should not automatically be generalised to all
+      students or schools.
+    - Correlation between student factors and grades does
+      not establish causation.
     """
 )
 
 
 # ==========================================
-# 13. FINAL NOTE
+# FINAL NOTE
 # ==========================================
 
 st.divider()
@@ -524,12 +496,12 @@ st.info(
     **Project Purpose**
 
     This application demonstrates how machine learning,
-    data analytics, and study planning can be combined
+    data analysis, and study planning can be combined
     in an educational application.
 
-    Its purpose is to support academic exploration and
-    better study organisation, not to define a student's
-    intelligence or determine their academic potential.
+    Predictions are intended for educational exploration
+    and should never be treated as definitive judgements
+    of a student's intelligence or academic potential.
     """
 )
 
