@@ -1,6 +1,6 @@
 {
-    "best_model": "Support Vector Machine",
-    "best_experiment": "Without Previous Grades",
+    "best_model": "Gradient Boosting",
+    "best_experiment": "With Previous Grades",
     "features": [
         "age",
         "studytime",
@@ -10,7 +10,9 @@
         "activities",
         "absences",
         "health",
-        "internet"
+        "internet",
+        "G1",
+        "G2"
     ],
     "class_labels": [
         "Needs Improvement",
@@ -27,103 +29,103 @@
     "cross_validation_folds": 5,
     "cross_validation_comparison": [
         {
-            "Model": "Support Vector Machine",
-            "Mean CV Accuracy": 0.4905257936507937,
-            "Mean CV Macro F1": 0.489391990918939,
-            "CV F1 Standard Deviation": 0.024283477789024534
-        },
-        {
-            "Model": "Logistic Regression",
-            "Mean CV Accuracy": 0.452579365079365,
-            "Mean CV Macro F1": 0.4568974424700619,
-            "CV F1 Standard Deviation": 0.026829556343269896
-        },
-        {
             "Model": "Gradient Boosting",
-            "Mean CV Accuracy": 0.5031746031746032,
-            "Mean CV Macro F1": 0.44796990361330175,
-            "CV F1 Standard Deviation": 0.044349620020815904
+            "Mean CV Accuracy": 0.9018353174603174,
+            "Mean CV Macro F1": 0.9065897777703569,
+            "CV F1 Standard Deviation": 0.037111917895710035
         },
         {
             "Model": "Random Forest",
-            "Mean CV Accuracy": 0.45877976190476194,
-            "Mean CV Macro F1": 0.428849052645881,
-            "CV F1 Standard Deviation": 0.057107477062766664
+            "Mean CV Accuracy": 0.8892857142857142,
+            "Mean CV Macro F1": 0.8926065387835065,
+            "CV F1 Standard Deviation": 0.04082997729974838
         },
         {
             "Model": "Decision Tree",
-            "Mean CV Accuracy": 0.44598214285714277,
-            "Mean CV Macro F1": 0.42216572177139755,
-            "CV F1 Standard Deviation": 0.07813371157799029
-        },
-        {
-            "Model": "K-Nearest Neighbors",
-            "Mean CV Accuracy": 0.4397321428571429,
-            "Mean CV Macro F1": 0.4042349937415978,
-            "CV F1 Standard Deviation": 0.04197491310679297
+            "Mean CV Accuracy": 0.8543650793650792,
+            "Mean CV Macro F1": 0.8636835932587733,
+            "CV F1 Standard Deviation": 0.041850671126243445
         },
         {
             "Model": "Extra Trees",
-            "Mean CV Accuracy": 0.4367559523809524,
-            "Mean CV Macro F1": 0.39038630267338,
-            "CV F1 Standard Deviation": 0.049998829167182894
+            "Mean CV Accuracy": 0.8449404761904763,
+            "Mean CV Macro F1": 0.8472205549072969,
+            "CV F1 Standard Deviation": 0.030262772595139643
+        },
+        {
+            "Model": "Logistic Regression",
+            "Mean CV Accuracy": 0.8322916666666667,
+            "Mean CV Macro F1": 0.8382762731162471,
+            "CV F1 Standard Deviation": 0.05946690296909746
+        },
+        {
+            "Model": "Support Vector Machine",
+            "Mean CV Accuracy": 0.8258928571428571,
+            "Mean CV Macro F1": 0.8287503660071966,
+            "CV F1 Standard Deviation": 0.04667260556671154
+        },
+        {
+            "Model": "K-Nearest Neighbors",
+            "Mean CV Accuracy": 0.7563988095238094,
+            "Mean CV Macro F1": 0.7551882497172949,
+            "CV F1 Standard Deviation": 0.03511571725076756
         }
     ],
     "test_metrics": {
-        "accuracy": 0.46835443037974683,
-        "precision_macro": 0.4639249639249639,
-        "recall_macro": 0.4578947368421053,
-        "f1_macro": 0.45466743339083765
+        "accuracy": 0.8354430379746836,
+        "precision_macro": 0.8732309545317675,
+        "recall_macro": 0.8159694107062528,
+        "f1_macro": 0.8372618544579377
     },
     "classification_report": {
         "Needs Improvement": {
-            "precision": 0.6190476190476191,
-            "recall": 0.5,
-            "f1-score": 0.5531914893617021,
+            "precision": 0.8148148148148148,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.8301886792452831,
             "support": 26.0
         },
         "Average": {
-            "precision": 0.5,
-            "recall": 0.47368421052631576,
-            "f1-score": 0.4864864864864865,
+            "precision": 0.8048780487804879,
+            "recall": 0.868421052631579,
+            "f1-score": 0.8354430379746836,
             "support": 38.0
         },
         "Excellent": {
-            "precision": 0.2727272727272727,
-            "recall": 0.4,
-            "f1-score": 0.32432432432432434,
+            "precision": 1.0,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.8461538461538461,
             "support": 15.0
         },
-        "accuracy": 0.46835443037974683,
+        "accuracy": 0.8354430379746836,
         "macro avg": {
-            "precision": 0.4639249639249639,
-            "recall": 0.4578947368421053,
-            "f1-score": 0.45466743339083765,
+            "precision": 0.8732309545317675,
+            "recall": 0.8159694107062528,
+            "f1-score": 0.8372618544579375,
             "support": 79.0
         },
         "weighted avg": {
-            "precision": 0.4960271795714834,
-            "recall": 0.46835443037974683,
-            "f1-score": 0.4776497477817165,
+            "precision": 0.8451968485929585,
+            "recall": 0.8354430379746836,
+            "f1-score": 0.835747453110418,
             "support": 79.0
         }
     },
     "confusion_matrix": [
         [
-            13,
-            10,
-            3
+            22,
+            4,
+            0
         ],
         [
-            7,
-            18,
-            13
+            5,
+            33,
+            0
         ],
         [
-            1,
-            8,
-            6
+            0,
+            4,
+            11
         ]
     ],
-    "evaluation_note": "The model excludes G1 and G2. It uses nine student characteristics and study-related features to predict the final performance category. Results should be interpreted cautiously."
+    "evaluation_note": "The model includes eleven features: nine student characteristics and study-related features, together with first-period (G1) and second-period (G2) grades. It predicts the final performance category based on G3. Results should be interpreted cautiously."
 }

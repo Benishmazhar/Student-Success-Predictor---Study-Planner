@@ -53,6 +53,8 @@ INFO_PATH = MODEL_DIR / "model_info.json"
 RANDOM_STATE = 42
 TEST_SIZE = 0.20
 
+# 11 FEATURES INCLUDING PREVIOUS GRADES
+
 FEATURES = [
     "age",
     "studytime",
@@ -62,7 +64,9 @@ FEATURES = [
     "activities",
     "absences",
     "health",
-    "internet"
+    "internet",
+    "G1",
+    "G2"
 ]
 
 CLASS_LABELS = [
@@ -148,19 +152,19 @@ missing = [
 if missing:
     raise ValueError(f"Missing columns: {missing}")
 
-for column in ["G1", "G2", "G3"]:
-    if column in df.columns:
-        df[column] = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        )
+# Convert grades into numeric values
 
-df["G3"] = pd.to_numeric(
-    df["G3"],
-    errors="coerce"
-)
+for column in ["G1", "G2", "G3"]:
+    df[column] = pd.to_numeric(
+        df[column],
+        errors="coerce"
+    )
+
+# Remove records without a valid final grade
 
 df = df.dropna(subset=["G3"]).copy()
+
+# Create performance categories
 
 df["performance"] = df["G3"].apply(
     categorize_performance
@@ -173,7 +177,7 @@ print("\nPerformance distribution:")
 print(y.value_counts())
 
 print("\nPrediction features:", len(FEATURES))
-print("Previous grades G1 and G2: EXCLUDED")
+print("Previous grades G1 and G2: INCLUDED")
 
 
 # ==========================================
@@ -434,7 +438,7 @@ model_info = {
 
     "best_model": best_model_name,
 
-    "best_experiment": "Without Previous Grades",
+    "best_experiment": "With Previous Grades",
 
     "features": FEATURES,
 
@@ -467,9 +471,10 @@ model_info = {
     "confusion_matrix": matrix.tolist(),
 
     "evaluation_note": (
-        "The model excludes G1 and G2. "
-        "It uses nine student characteristics and study-related "
-        "features to predict the final performance category. "
+        "The model includes eleven features: nine student "
+        "characteristics and study-related features, together "
+        "with first-period (G1) and second-period (G2) grades. "
+        "It predicts the final performance category based on G3. "
         "Results should be interpreted cautiously."
     )
 }
