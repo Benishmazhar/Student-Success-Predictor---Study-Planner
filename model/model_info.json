@@ -1,0 +1,129 @@
+{
+    "best_model": "Support Vector Machine",
+    "best_experiment": "Without Previous Grades",
+    "features": [
+        "age",
+        "studytime",
+        "failures",
+        "schoolsup",
+        "famsup",
+        "activities",
+        "absences",
+        "health",
+        "internet"
+    ],
+    "class_labels": [
+        "Needs Improvement",
+        "Average",
+        "Excellent"
+    ],
+    "target_definition": {
+        "Needs Improvement": "G3 below 10",
+        "Average": "G3 from 10 to below 15",
+        "Excellent": "G3 of 15 or higher"
+    },
+    "training_records": 316,
+    "testing_records": 79,
+    "cross_validation_folds": 5,
+    "cross_validation_comparison": [
+        {
+            "Model": "Support Vector Machine",
+            "Mean CV Accuracy": 0.4905257936507937,
+            "Mean CV Macro F1": 0.489391990918939,
+            "CV F1 Standard Deviation": 0.024283477789024534
+        },
+        {
+            "Model": "Logistic Regression",
+            "Mean CV Accuracy": 0.452579365079365,
+            "Mean CV Macro F1": 0.4568974424700619,
+            "CV F1 Standard Deviation": 0.026829556343269896
+        },
+        {
+            "Model": "Gradient Boosting",
+            "Mean CV Accuracy": 0.5031746031746032,
+            "Mean CV Macro F1": 0.44796990361330175,
+            "CV F1 Standard Deviation": 0.044349620020815904
+        },
+        {
+            "Model": "Random Forest",
+            "Mean CV Accuracy": 0.45877976190476194,
+            "Mean CV Macro F1": 0.428849052645881,
+            "CV F1 Standard Deviation": 0.057107477062766664
+        },
+        {
+            "Model": "Decision Tree",
+            "Mean CV Accuracy": 0.44598214285714277,
+            "Mean CV Macro F1": 0.42216572177139755,
+            "CV F1 Standard Deviation": 0.07813371157799029
+        },
+        {
+            "Model": "K-Nearest Neighbors",
+            "Mean CV Accuracy": 0.4397321428571429,
+            "Mean CV Macro F1": 0.4042349937415978,
+            "CV F1 Standard Deviation": 0.04197491310679297
+        },
+        {
+            "Model": "Extra Trees",
+            "Mean CV Accuracy": 0.4367559523809524,
+            "Mean CV Macro F1": 0.39038630267338,
+            "CV F1 Standard Deviation": 0.049998829167182894
+        }
+    ],
+    "test_metrics": {
+        "accuracy": 0.46835443037974683,
+        "precision_macro": 0.4639249639249639,
+        "recall_macro": 0.4578947368421053,
+        "f1_macro": 0.45466743339083765
+    },
+    "classification_report": {
+        "Needs Improvement": {
+            "precision": 0.6190476190476191,
+            "recall": 0.5,
+            "f1-score": 0.5531914893617021,
+            "support": 26.0
+        },
+        "Average": {
+            "precision": 0.5,
+            "recall": 0.47368421052631576,
+            "f1-score": 0.4864864864864865,
+            "support": 38.0
+        },
+        "Excellent": {
+            "precision": 0.2727272727272727,
+            "recall": 0.4,
+            "f1-score": 0.32432432432432434,
+            "support": 15.0
+        },
+        "accuracy": 0.46835443037974683,
+        "macro avg": {
+            "precision": 0.4639249639249639,
+            "recall": 0.4578947368421053,
+            "f1-score": 0.45466743339083765,
+            "support": 79.0
+        },
+        "weighted avg": {
+            "precision": 0.4960271795714834,
+            "recall": 0.46835443037974683,
+            "f1-score": 0.4776497477817165,
+            "support": 79.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            13,
+            10,
+            3
+        ],
+        [
+            7,
+            18,
+            13
+        ],
+        [
+            1,
+            8,
+            6
+        ]
+    ],
+    "evaluation_note": "The model excludes G1 and G2. It uses nine student characteristics and study-related features to predict the final performance category. Results should be interpreted cautiously."
+}
